@@ -26,6 +26,7 @@ description: >-
 | Metadata/Form/Table contracts, `@model_pdf_template`, `@model_excel_template`, generic `/api/v1/export/`, `model-import`, reporting | [references/backend-extensions.md](./references/backend-extensions.md) |
 | `src/` vs `rail/` boundaries, `configureApplication`, `manifest.tsx`, routing, `useAuth`/`extendUser`, `fetchProtectedFile`, daisyUI 5 kit | [references/frontend-app-wiring.md](./references/frontend-app-wiring.md) |
 | `DynamicModelTable`/`LightModelTable`/`DynamicTable`, `ModelForm`, `ModelDynamicDetail`/`DynamicDetail`, `CustomMutationAction`, `ModelTemplateAction`, `ModelImportPage` | [references/frontend-widgets.md](./references/frontend-widgets.md) |
+| `useModel*` query/mutation hooks, backend/frontend testing (`sync_roles_to_groups`, Vitest mocks), actor tracking, `django-fsm` workflows, file uploads | [references/hooks-testing-patterns.md](./references/hooks-testing-patterns.md) |
 | End-to-end feature loop, CLI cheatsheet, `shared:push`/`shared:pull`, and top 14 traps | [references/fullstack-workflow-gotchas.md](./references/fullstack-workflow-gotchas.md) |
 | Complete real-world vertical slice from `achat` (model → guards → filter/action → views → manifest) | [examples/vertical-slice.md](./examples/vertical-slice.md) |
 
@@ -44,6 +45,7 @@ description: >-
 7. **Use daisyUI 5 tokens only:** Use `bg-base-100/200/300`, `text-base-content` (`/60` for muted), `bg-primary`, `bg-error`, `var(--app-border)` — never removed tokens (`bg-muted`, `text-muted-foreground`, `bg-card`, `bg-popover`, `border-input`, `bg-destructive`, `var(--border)`).
 8. **Direct imports for action/template widgets:** Import `CustomMutationAction`, `CustomConfirmMutation`, `CustomMutationsDropdown`, `ModelTemplateAction`, and `ModelTemplatesDropdown` from `@/widgets/components/<Name>` (barrel only exports `UploadFile`).
 9. **Protected downloads:** Always use `fetchProtectedFile()` from `@/shared/api/files/protected-file` for backend files/media.
+10. **Prefer `useModel*` hooks over hand-written CRUD `gql`:** Use `useModelSingleQuery`/`ListQuery`/`PageQuery` and `useModelCreate`/`Update`/`Delete`/`MethodMutation` for custom UI; in backend RBAC tests always call `role_manager.sync_roles_to_groups()`.
 
 ---
 

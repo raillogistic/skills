@@ -65,6 +65,10 @@ import { DynamicModelTable } from "@/widgets/model-table";
 
 - **Presentation modes:** `create`, `update`, and `detail` each support `type: "link" | "modal" | "drawer"` (or `{ disabled: true }`).
 - **Scope locking:** use `navFilters.fixedWhere` for permanent query/count/export scoping (e.g., tab or workspace scope).
+- **Custom columns, inline quick filters & row actions (inside `baseTable`):**
+  - **Custom cell renderer:** `{ accessor: "status", title: "Statut", render: (value, row) => <Badge>{String(value)}</Badge> }`.
+  - **Inline quick filters:** `quickFilters: ["status", "department"]` adds quick filter pills above the table.
+  - **Custom row actions:** `columnActions` adds conditional per-row buttons/menu items alongside built-in CRUD actions.
 - **Imperative ref (`DynamicModelTableHandle`):** exposes `refetch()` and `getSnapshot()` (`data`, `selectedRows`, `pagination`, `metadata`).
 
 ---
@@ -143,7 +147,11 @@ import { ModelDynamicDetail } from "@/widgets/model-details";
 />
 ```
 
-- **Shared CRUD config pattern (`achat`):** co-locate `tableFields`, `formSections` (+ derived `formOnlyFields`), `formFieldOverrides`, `detailSections`, `detailFieldOverrides`, and `detailNestedFields` in a single `config/views.ts` helper so list/form/detail stay aligned.
+- **Tabs & bespoke sections inside `ModelDynamicDetail` (`baseDetail.layout`):**
+  - `tabs`: `[{ id: "overview", title: "Aperçu", order: 1 }, { id: "docs", title: "Documents", order: 2 }]` (target via `tabId` on `sections`, `customSections`, or `nestedFields`).
+  - `customSections`: `[{ id: "attachments", tabId: "docs", title: "Pièces jointes", visible: (ctx) => Boolean(ctx.data), render: ({ data }) => <MyAttachmentsPanel record={data} /> }]`.
+  - `fieldOverrides`: supports `label`, `format`, `render`, `colSpan`, `hidden`, `emptyText`.
+- **Shared CRUD config pattern (`achat`):** co-locate `tableFields`, `formSections` (+ derived `formOnlyFields`), `formFieldOverrides`, `detailSections`, `detailFieldOverrides`, `detailCustomSections`, and `detailNestedFields` in a single `config/views.ts` helper so list/form/detail stay aligned.
 - Use **`DynamicDetail` + `TabHost` + `SectionFrame`** only when building a bespoke workflow workspace with custom tabs/charts/components.
 
 ---
